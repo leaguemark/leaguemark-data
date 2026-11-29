@@ -1,6 +1,6 @@
 # Leaguemark Schema
 
-**Version 1.0.2** · Published 22 November 2026 · Read with the Leaguemark Rulebook v1.0.1. Earlier versions differ only in the fields added since (see Changes)
+**Version 1.0.3** · Published 29 November 2026 · Read with the Leaguemark Rulebook v1.0.1. Earlier versions differ only in the fields added since (see Changes)
 Licence: © Leaguemark, all rights reserved; covered by the data use and citation policy (until it is published, contact hello@leaguemark.io before reusing anything here) · Repository: github.com/leaguemark/leaguemark-data
 
 This schema lists the records Leaguemark keeps about the business of NBA Europe, the fields on each, and the exact field names we use. The change log records every change under one of these field names, so the same kind of fact is always filed the same way. The IDs, statuses and sourcing rules are set by the Rulebook; this document doesn't repeat them.
@@ -69,6 +69,7 @@ A **market slot** is the permanent place for a city (NBE-LON for London). It exi
 | Award timing | When franchise awards are expected or due | Date or text | Date |
 | Media rights partner | Broadcaster or platform; one per row | Company ID | Sponsor / partner |
 | Partners announced | Whether the league has announced any league-level sponsor or commercial partner, with the date it was checked. Each announced deal is its own Partnership record (section 4.4); this field records only the checked state | Text, with the date checked | Sponsor / partner |
+| Arena fund | The league's fund for building or upgrading arenas. One fact per row: a backer, the fund's size, or who can use it, each with the date stated. Not League investment, which is only for founding parties | Text (a backer as its CO- ID where one exists) or Money, + date | Valuation / deal terms (size); Other (backers, who can use it) |
 | Negotiation | A negotiation with another organisation, and its current state | Organisation ID + text | League structure / rules |
 | Offer | Terms of an offer made or received | Organisation ID + text, money where stated | Valuation / deal terms |
 | Projection | A figure or outcome the league has projected | Text, money where stated; always an attributed statement | Statement |
@@ -125,6 +126,7 @@ A **market slot** is the permanent place for a city (NBE-LON for London). It exi
 | Member terms | For a league body: terms that bind its member clubs (licences, franchise agreements, exit terms) | Text, money where stated | Valuation / deal terms |
 | Financially sustainable clubs | For a league body: the share or number of its member clubs that are financially sustainable, as the source defines it | Percent or count, the date it applies to, and the source's definition | Figure |
 | Reported value | A published estimate of the company's value, with its publisher and date; never our own. Same meaning as Team season's Reported value (4.1); one per row | Money + outlet ID + date | Valuation / deal terms |
+| Stated revenue | A revenue figure or growth rate the company states about itself, attributed to the named official, with the period it covers and the date stated. Never an estimate by us or a third party (section 6) | Money or percentage + period + date | Valuation / deal terms |
 | Crosswalk codes | See section 5 | | Registry fact |
 
 ### 3.5 Person (PE-0001)
@@ -220,6 +222,7 @@ Adding fields or record types is a clarification under Rulebook 8.2, because it 
 
 ## Changes
 
+- **v1.0.3 (29 November 2026), clarification (Rulebook 8.2):** adds the League field "Arena fund" (section 3.1) and the Company field "Stated revenue" (section 3.4). Revenue estimates stay out of this version (section 6). No field renamed or removed.
 - **v1.0.2 (22 November 2026), clarification (Rulebook 8.2):** adds the Company field "Reported value" (section 3.4), with the same meaning as the Team season field of that name (section 4.1), the Arena field "Hosting position" (section 3.6) and the League field "Partners announced" (section 3.1). No field renamed or removed.
 - **v1.0.1 (8 November 2026), clarification (Rulebook 8.2):** adds the League field "League investment" (section 3.1), the Market slot field "Interested party" (section 3.2), the Company field "Financially sustainable clubs" (section 3.4) and the Arena field "Project stage" (section 3.6). No field renamed or removed.
 - **v1.0 (1 November 2026):** first published version.
